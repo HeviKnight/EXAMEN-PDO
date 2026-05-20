@@ -8,6 +8,10 @@ $gbd->execute([
 ]);
 
 
+// if ($_POST['username'] == $stmt['username']) {
+//     session_start()
+// };
+
 if($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST)) {
     $_SESSION['usuario'] = $_POST['username'];
     $_SESSION['password'] = password_hash($_POST['password']);
@@ -18,9 +22,7 @@ if($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST)) {
 
 };
 
-if () {
-    session_start()
-};
+
 ?>
 
 
