@@ -2,20 +2,25 @@
 require_once('conexion.php');
 
 $gbd->prepare("SELECT * FROM usuarios WHERE username = :username");
+
 $gbd->execute([
-    ':username' => $_POST['username']
+    ':username' => $_POST['username'],
 ]);
 
 
 if($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST)) {
     $_SESSION['usuario'] = $_POST['username'];
-    $_SESSION['password'] = $_POST['password'];
+    $_SESSION['password'] = password_hash($_POST['password']);
 
     if (isset($_POST['recuerdame'])) {
-
+        setcookie('session', '', 108000);
     }
 
-}
+};
+
+if () {
+    session_start()
+};
 ?>
 
 
